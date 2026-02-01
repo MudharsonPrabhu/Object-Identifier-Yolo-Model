@@ -59,6 +59,5 @@ Follow the steps below to install and run the app on your local machine. You hav
    streamlit run app.py
    ```
 
-## Developed By
+## Deve
 
-This project is developed by Mudharson Prabhu S.
