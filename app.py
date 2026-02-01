@@ -11,7 +11,7 @@ import cv2
 import time
 
 #st.set_page_config(layout = "wide")
-st.set_page_config(page_title = "Cattle Detection", page_icon="🐮")
+st.set_page_config(page_title = "Object Identifier", page_icon="🐮")
 
 st.markdown(
         """
@@ -26,15 +26,19 @@ st.markdown(
 
 #################### Title #####################################################
  
-st.markdown("<h3 style='text-align: center; color: red; font-family: font of choice, fallback font no1, sans-serif;'>CRL Lab's Cattle Detector</h3>", unsafe_allow_html=True)
+st.markdown("<h3 style='text-align: center; color: red; font-family: font of choice, fallback font no1, sans-serif;'>Object Identifier</h3>", unsafe_allow_html=True)
 st.markdown('#') # inserts empty space
 st.sidebar.markdown("<hr>", unsafe_allow_html=True)
-st.sidebar.markdown("<p style='text-align: center; color: #868e96; font-size: 12px;'>Developed by CRL Labs, ECED, SVNIT</p>", unsafe_allow_html=True)
+st.sidebar.markdown("<p style='text-align: center; color: #868e96; font-size: 12px;'>Developed by Mudharson Prabhu S</p>", unsafe_allow_html=True)
 
 
 #--------------------------------------------------------------------------------
 
-DEMO_VIDEO = os.path.join('data', 'videos', 'sampleVideo0.mp4')
+DEMO_VIDEO = '40999-427854604_small.mp4'
+
+# Check if demo video exists, otherwise set to None
+if not os.path.exists(DEMO_VIDEO):
+    DEMO_VIDEO = None
 
 def get_subdirs(b='.'):
     '''
@@ -50,9 +54,13 @@ def get_subdirs(b='.'):
 
 def get_detection_folder():
     '''
-        Returns the latest folder in a runs\detect
+        Returns the latest folder in a runs\\detect
     '''
-    return max(get_subdirs(os.path.join('runs', 'detect')), key=os.path.getmtime)
+    detect_path = os.path.join('runs', 'detect')
+    subdirs = get_subdirs(detect_path)
+    if not subdirs:
+        return None
+    return max(subdirs, key=os.path.getmtime)
 
 #---------------------------Main Function for Execution--------------------------
 
@@ -75,18 +83,18 @@ def main():
 
     # Pre-select indices for "person," "cow," and "horse"
     default_selected_indices = ["cow", "dog", "horse", "person", "car", "motorcycle"]
-    dict = {"cow":19, "dog":16, "horse":17, "person":0, "car":2, "motorcycle":3}    
+    class_mapping = {"cow":19, "dog":16, "horse":17, "person":0, "car":2, "motorcycle":3}    
 
     # Extract keys and values from the dictionary
-    keys = list(dict.keys())
-    values = list(dict.values())
+    keys = list(class_mapping.keys())
+    values = list(class_mapping.values())
 
     classes_index = st.sidebar.multiselect("Select Classes", values,
                                       format_func=lambda x: keys[values.index(x)])
     
     isAllinList = 80 in classes_index
     if isAllinList == True:
-        classes_index = classes_index.clear()
+        classes_index = []
         
     print("Selected Classes: ", classes_index)
     
@@ -114,7 +122,7 @@ def main():
                 
                 data_source = os.path.join("data", "videos", uploaded_file.name)
         
-        elif uploaded_file is None:
+        elif uploaded_file is None and DEMO_VIDEO is not None:
             is_valid = True
             st.sidebar.text("DEMO Video")
             st.sidebar.video(DEMO_VIDEO)
@@ -122,6 +130,7 @@ def main():
         
         else:
             is_valid = False
+            st.sidebar.warning("Please upload a video file to proceed.")
     
     else:
         ######### Select and capture Camera #################
@@ -189,7 +198,7 @@ def main():
                 while cap.isOpened():
                     ret, img = cap.read()
                     if ret:
-                        stframe.image(cv2.resize(img, (width, height)), channels = 'BGR', use_column_width = True)
+                        stframe.image(cv2.resize(img, (width, height)), channels = 'BGR', use_container_width = True)
                     else:
                         break
                 

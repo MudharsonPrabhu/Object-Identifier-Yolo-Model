@@ -1,4 +1,4 @@
-# Cattle Detection App with YOLOv5 and Streamlit
+# Object Identifier with YOLOv5 and Streamlit
 
 ## Overview
 
@@ -61,4 +61,4 @@ Follow the steps below to install and run the app on your local machine. You hav
 
 ## Developed By
 
-This project is developed by CRL Labs, DoECE, SVNIT under the guidance of Dr. S. N. Shah. It was a project developed for Surat Municipal Corporation, by Aditya Kale, Aniket Rana, Manish Lalwani, Ratnadeep Patra.
+This project is developed by Mudharson Prabhu S.
